@@ -71,8 +71,13 @@ The theme is black and green. Its colors are CSS variables in `src/app/globals.c
 of writing colors in components.
 
 The logo is a tangled thread that unravels into steps. The `Logo` component takes the color of the
-surrounding text. `src/app/icon.svg` is the browser tab icon and repeats the same shape, so change
-both together.
+surrounding text. The icons in `src/app` repeat the same shape, so change them all together:
+
+| File | Used by |
+|---|---|
+| `icon.svg` | Browser tabs |
+| `favicon.ico` | Browsers and services that don't support SVG icons (16, 32 and 48 px) |
+| `apple-icon.png` | iPhone and iPad home screens (180 px) |
 
 ## Code conventions
 
@@ -93,7 +98,7 @@ src/
     api/questions/    Suggestions for the question search
     error.tsx         Message shown when the backend can't be reached
     globals.css       Theme colors and base styles
-    icon.svg          Browser tab icon
+    favicon.ico, icon.svg, apple-icon.png   Icons made from the logo
     layout.tsx        Fonts, page title and base HTML
     page.tsx          Chooses between the sign-in screen and the workspace
     sessions/new/     Question search
