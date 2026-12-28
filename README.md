@@ -1,0 +1,90 @@
+# leetcode-helper-ui
+
+Frontend for unraveling LeetCode questions step by step. It needs the
+[leetcode-helper](https://github.com/pedrohrbarros/leetcode-helper) backend.
+
+## Stack
+
+- [Next.js](https://nextjs.org) with TypeScript
+- [Bun](https://bun.com) to install packages and run scripts
+- CSS Modules for styles
+
+## Getting started
+
+1. Start the backend, which runs at http://localhost:3001.
+2. Copy `.env.example` to `.env.local`.
+3. Install the dependencies and start the app:
+
+```bash
+bun install
+bun run dev
+```
+
+The app runs at http://localhost:3000.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `bun run dev` | Starts the app and updates it on changes |
+| `bun run build` | Creates the production build and checks types |
+| `bun run start` | Runs the production build |
+| `bun run lint` | Checks the code for common problems |
+
+## Configuration
+
+| Environment variable | Default | Description |
+|---|---|---|
+| `API_URL` | Required | Address of the leetcode-helper backend |
+
+## Pages
+
+| Path | What it shows |
+|---|---|
+| `/` | Signed out: the sign-in screen. Signed in: the sidebar with the user's sessions, or a "New session" button if there are none |
+
+The "New session" button is disabled until the question search is built.
+
+## Signing in
+
+The backend sets an HTTP-only `session` cookie after the GitHub login. The Next.js server reads it and
+forwards it to the backend, which decides whether it's valid. For this to work, the frontend and the
+backend must share the same host name, as they do on `localhost`.
+
+## Design
+
+The theme is black and green. Its colors are CSS variables in `src/app/globals.css`; use them instead
+of writing colors in components.
+
+The logo is a tangled thread that unravels into steps. The `Logo` component takes the color of the
+surrounding text. `src/app/icon.svg` is the browser tab icon and repeats the same shape, so change
+both together.
+
+## Code conventions
+
+| Kind | Style | Example |
+|---|---|---|
+| Variables, parameters and CSS classes | `snake_case` | `api_url`, `sign_in` |
+| Functions | `camelCase` | `getSession` |
+| Components, classes and types | `PascalCase` | `Logo` |
+
+React requires component names to start with a capital letter. Names defined by libraries keep their
+original style.
+
+## Project structure
+
+```
+src/
+  app/
+    error.tsx         Message shown when the backend can't be reached
+    globals.css       Theme colors and base styles
+    icon.svg          Browser tab icon
+    layout.tsx        Fonts, page title and base HTML
+    page.tsx          Chooses between the sign-in screen and the workspace
+  components/
+    logo.tsx          Logo
+    sign-in.tsx       Sign-in screen
+    workspace.tsx     Sidebar with the user's sessions
+  api.ts              Requests to the backend
+  config.ts           Reads and checks the environment variables
+```

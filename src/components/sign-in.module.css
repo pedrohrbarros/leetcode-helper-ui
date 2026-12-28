@@ -1,0 +1,86 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4rem;
+  max-width: 72rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 3rem;
+  font-weight: 600;
+}
+
+.name_logo {
+  width: 1.75rem;
+  color: var(--green);
+}
+
+.title {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 26rem;
+  margin: 1.25rem 0 2.25rem;
+  color: var(--text-muted);
+  font-size: 1.125rem;
+}
+
+.sign_in {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--green);
+  color: var(--background);
+  font-weight: 600;
+  transition: background 150ms;
+}
+
+.sign_in:hover {
+  background: var(--green-hover);
+}
+
+.artwork {
+  width: 100%;
+  color: var(--green);
+  stroke-width: 0.75;
+}
+
+.artwork path {
+  stroke-dasharray: 1;
+  animation: unravel 1.8s ease-out;
+}
+
+@keyframes unravel {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork path {
+    animation: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 1.5rem;
+  }
+
+  .artwork {
+    display: none;
+  }
+}
