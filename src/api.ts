@@ -24,6 +24,12 @@ export type Language = {
   slug: string;
 };
 
+export type PartCode = {
+  part_index: number;
+  language: string;
+  code: string;
+};
+
 export type SessionWithQuestion = WhiteboardSession & {
   question: Question & {
     link: string;
@@ -31,6 +37,7 @@ export type SessionWithQuestion = WhiteboardSession & {
     hints: string[];
     languages: Language[];
   };
+  codes: PartCode[]; // Latest first
 };
 
 // These functions return null when the user isn't signed in.
@@ -52,6 +59,14 @@ export function createWhiteboardSession(question_slug: string) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question_slug }),
+  });
+}
+
+export function savePartCode(session_id: string, part_code: PartCode) {
+  return request<{ saved: true }>(`/whiteboard-sessions/${encodeURIComponent(session_id)}/codes`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(part_code),
   });
 }
 

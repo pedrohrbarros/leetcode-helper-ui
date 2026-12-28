@@ -2,8 +2,10 @@
 
 import dynamic from "next/dynamic";
 import type { Language } from "@/api";
+import type { SaveStatus as Status } from "@/code-saver";
 import { CodeRunner } from "./code-runner";
 import styles from "./code-window.module.css";
+import { SaveStatus } from "./save-status";
 
 // The editor is large and only works in the browser, so it loads when the first window opens.
 const CodeEditor = dynamic(() => import("./code-editor"), {
@@ -17,6 +19,8 @@ type CodeWindowProps = {
   onLanguageChange: (language: Language) => void;
   code: string;
   onCodeChange: (code: string) => void;
+  save_status?: Status; // Missing until the code changes
+  onSaveRetry: () => void;
 };
 
 export function CodeWindow({
@@ -25,6 +29,8 @@ export function CodeWindow({
   onLanguageChange,
   code,
   onCodeChange,
+  save_status,
+  onSaveRetry,
 }: CodeWindowProps) {
   function handleLanguageChange(slug: string) {
     onLanguageChange(languages.find((language) => language.slug === slug) ?? language);
@@ -44,6 +50,7 @@ export function CodeWindow({
             </option>
           ))}
         </select>
+        {save_status && <SaveStatus status={save_status} onRetry={onSaveRetry} />}
       </div>
       <CodeEditor key={language.slug} language={language} code={code} onCodeChange={onCodeChange} />
       <CodeRunner key={`${language.slug}-runner`} language={language} code={code} />

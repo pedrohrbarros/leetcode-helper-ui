@@ -43,7 +43,13 @@ async function Session({ params }: Pick<SessionPageProps, "params">) {
               : "The text of this question isn't available."}
           </p>
         </header>
-        <QuestionParts key={session.id} parts={parts} languages={question.languages} />
+        <QuestionParts
+          key={session.id}
+          session_id={session.id}
+          parts={parts}
+          languages={question.languages}
+          codes={session.codes}
+        />
       </article>
     </Workspace>
   );

@@ -46,6 +46,7 @@ The app runs at http://localhost:3000.
 | `/sessions/new` | Question search with suggestions as you type. Picking one creates a session and opens it |
 | `/sessions/:id` | The question, split into parts. Clicking a part opens a code window below it |
 | `/api/questions?text=` | Not a page: returns the suggestions as JSON |
+| `/api/sessions/:id/codes` | Not a page: saves the code of one part (`PUT`) |
 
 The search works with the mouse or the keyboard: arrow keys to move, Enter to pick, Escape to clear. It
 waits for a 300 ms pause in typing before searching.
@@ -58,7 +59,20 @@ available.
 Each paragraph, list item, example and image of the question is a part. Headings such as "Example 1:" can't
 be opened. All code windows share the same language, and each part keeps separate code for each language.
 
-The code isn't saved yet: it's lost when the page is reloaded or another page is opened.
+### Saving code
+
+`src/code-saver.ts` saves a part's code 1 second after the user stops typing, or right away when they switch
+tabs or open another page. Each save sends the whole code of that part. When the session is opened again, the
+windows contain the saved code and start in the language used last.
+
+- The window shows "Saving…", "Saved" or what went wrong. After a failure, typing or "Try again" saves again.
+- The browser asks before closing the tab while something is unsaved.
+- Code can have up to 50,000 characters. The backend sets this limit, so change it in both projects.
+- The code also stays in memory while the tab is open, so moving between pages never brings back an older
+  version or loses code that couldn't be saved.
+- If a session is open in two tabs, the last save wins. Reload a tab to see code written in the other one.
+- Parts are identified by their position, so code can appear under another part if LeetCode adds or removes a
+  paragraph.
 
 ### Running code
 
@@ -125,6 +139,7 @@ public/
 src/
   app/
     api/questions/    Suggestions for the question search
+    api/sessions/[id]/codes/   Passes the code to save on to the backend
     error.tsx         Message shown when the backend can't be reached
     globals.css       Theme colors and base styles
     favicon.ico, icon.svg, apple-icon.png   Icons made from the logo
@@ -140,11 +155,13 @@ src/
     question-part.tsx     One part of the question and its code window
     question-parts.tsx    All parts of the question, sharing one language
     question-search.tsx   Question search with suggestions
+    save-status.tsx   Whether the code is saved
     sign-in.tsx       Sign-in screen
     workspace.tsx     Sidebar with the user's sessions, around each page's content
   actions.ts          Creates a session when a question is picked
   api.ts              Requests to the backend
   question-parts.tsx  Splits a question's HTML into parts
   code-runner.ts      Starts and stops code in an isolated sandbox
+  code-saver.ts       Saves code when the user stops typing
   config.ts           Reads and checks the environment variables
 ```
