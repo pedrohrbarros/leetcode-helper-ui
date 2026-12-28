@@ -53,9 +53,17 @@ available.
 
 ## Signing in
 
-The backend sets an HTTP-only `session` cookie after the GitHub login. The Next.js server reads it and
-forwards it to the backend, which decides whether it's valid. For this to work, the frontend and the
-backend must share the same host name, as they do on `localhost`.
+This app passes requests to `/auth/...` on to the backend (`rewrites` in `next.config.ts`), so the browser
+saves the HTTP-only `session` cookie on this app's address. The Next.js server then reads the cookie and
+forwards it to the backend, which decides whether it's valid.
+
+## Deployment
+
+The app is deployed on Vercel at https://leetcode-helper-ui.vercel.app. Set `API_URL` to the address of the
+deployed backend. It's read during the build, so redeploy after changing it.
+
+The backend's `GITHUB_CALLBACK_URL` must use this app's address:
+`https://leetcode-helper-ui.vercel.app/auth/github/callback`.
 
 ## Design
 
