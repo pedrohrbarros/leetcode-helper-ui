@@ -29,11 +29,22 @@
   list-style: none;
 }
 
-.sessions li {
-  padding: 0.5rem 0;
+.sessions a {
+  display: block;
+  padding: 0.5rem 0.625rem;
   overflow: hidden;
+  border-radius: 0.375rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.sessions a:hover,
+.sessions a[aria-current] {
+  background: var(--border);
+}
+
+.sessions a[aria-current] {
+  color: var(--green);
 }
 
 .main {

@@ -8,6 +8,7 @@ Frontend for unraveling LeetCode questions step by step. It needs the
 - [Next.js](https://nextjs.org) with TypeScript
 - [Bun](https://bun.com) to install packages and run scripts
 - CSS Modules for styles
+- [CodeMirror](https://codemirror.net) for the code windows
 
 ## Getting started
 
@@ -42,7 +43,8 @@ The app runs at http://localhost:3000.
 | Path | What it shows |
 |---|---|
 | `/` | Signed out: the sign-in screen. Signed in: the sidebar with the user's sessions, or a "New session" button if there are none |
-| `/sessions/new` | Question search with suggestions as you type. Picking one creates a session and returns to `/` |
+| `/sessions/new` | Question search with suggestions as you type. Picking one creates a session and opens it |
+| `/sessions/:id` | The question, split into parts. Clicking a part opens a code window below it |
 | `/api/questions?text=` | Not a page: returns the suggestions as JSON |
 
 The search works with the mouse or the keyboard: arrow keys to move, Enter to pick, Escape to clear. It
@@ -50,6 +52,31 @@ waits for a 300 ms pause in typing before searching.
 
 Questions that need LeetCode Premium appear in the search but can't be picked, because their text isn't
 available.
+
+### Solving a question in parts
+
+Each paragraph, list item, example and image of the question is a part. Headings such as "Example 1:" can't
+be opened. All code windows share the same language, and each part keeps separate code for each language.
+
+The code isn't saved yet: it's lost when the page is reloaded or another page is opened.
+
+### Running code
+
+JavaScript and Python3 run in the browser, one part at a time. The output shows everything the code prints,
+then the value of its last line, or the error.
+
+- `public/code-worker.js` runs the code. Python uses [Pyodide](https://pyodide.org), which is downloaded from
+  a CDN on the first run. To update it, change the version in `pyodide_url`.
+- `src/code-runner.ts` starts that file in a sandboxed `iframe`, so the code can't reach the page, its cookies
+  or the user's session.
+- Code stops after 10 seconds, and only the first 1000 lines it prints are shown.
+- As on LeetCode, common Python modules such as `typing` and `collections` are already imported.
+
+To add a language, add it to `runners` in `public/code-worker.js` and to `runnable_languages` in
+`src/code-runner.ts`.
+
+The question is HTML from LeetCode. `src/question-parts.tsx` only lets known tags and `http(s)` links reach the
+page.
 
 ## Signing in
 
@@ -93,6 +120,8 @@ original style.
 ## Project structure
 
 ```
+public/
+  code-worker.js      Runs JavaScript and Python code
 src/
   app/
     api/questions/    Suggestions for the question search
@@ -101,13 +130,21 @@ src/
     favicon.ico, icon.svg, apple-icon.png   Icons made from the logo
     layout.tsx        Fonts, page title and base HTML
     page.tsx          Chooses between the sign-in screen and the workspace
+    sessions/[id]/    A session's question
     sessions/new/     Question search
   components/
+    code-editor.tsx   Code editor, its colors and the highlighting for each language
+    code-runner.tsx   Run button and output
+    code-window.tsx   Language picker, code editor and output
     logo.tsx          Logo
+    question-part.tsx     One part of the question and its code window
+    question-parts.tsx    All parts of the question, sharing one language
     question-search.tsx   Question search with suggestions
     sign-in.tsx       Sign-in screen
     workspace.tsx     Sidebar with the user's sessions, around each page's content
   actions.ts          Creates a session when a question is picked
   api.ts              Requests to the backend
+  question-parts.tsx  Splits a question's HTML into parts
+  code-runner.ts      Starts and stops code in an isolated sandbox
   config.ts           Reads and checks the environment variables
 ```

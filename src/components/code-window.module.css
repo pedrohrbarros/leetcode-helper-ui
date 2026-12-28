@@ -1,0 +1,24 @@
+.window {
+  border-top: 1px solid var(--border);
+}
+
+.toolbar {
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar select {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.loading {
+  height: 10rem;
+  padding: 0.5rem 0.875rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,90 @@
+.part {
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+}
+
+.part[data-open="true"] {
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border-color: var(--border);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.row:hover,
+.part[data-open="true"] .row {
+  background: var(--surface);
+}
+
+.marker {
+  color: var(--text-muted);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.text a {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.text :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.text code,
+.text pre {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+}
+
+.text code:not(pre code) {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  background: var(--border);
+}
+
+.text pre {
+  white-space: pre-wrap;
+}
+
+.text img {
+  max-width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.text table {
+  border-collapse: collapse;
+}
+
+.text :is(th, td) {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.toggle,
+.toggle:hover {
+  padding: 0;
+  background: none;
+  color: var(--green);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+@media (hover: hover) {
+  .part[data-open="false"] .row:not(:hover) .toggle:not(:focus-visible) {
+    opacity: 0;
+  }
+}

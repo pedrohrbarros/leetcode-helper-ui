@@ -21,7 +21,7 @@ async function Home() {
     <Workspace sessions={sessions}>
       <div className={styles.message}>
         {sessions.length > 0 ? (
-          <p>Your sessions are in the sidebar.</p>
+          <p>Pick a session from the sidebar.</p>
         ) : (
           <>
             <h1>Start your first session</h1>

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { config } from "./config";
 
 export type WhiteboardSession = {
@@ -18,10 +19,28 @@ export type Question = {
   tags: string[];
 };
 
+export type Language = {
+  name: string;
+  slug: string;
+};
+
+export type SessionWithQuestion = WhiteboardSession & {
+  question: Question & {
+    link: string;
+    description_html: string | null;
+    hints: string[];
+    languages: Language[];
+  };
+};
+
 // These functions return null when the user isn't signed in.
 
 export function getWhiteboardSessions() {
   return request<WhiteboardSession[]>("/whiteboard-sessions");
+}
+
+export function getWhiteboardSession(id: string) {
+  return request<SessionWithQuestion>(`/whiteboard-sessions/${encodeURIComponent(id)}`);
 }
 
 export function searchQuestions(text: string) {
@@ -45,6 +64,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T | 
     headers: { ...options.headers, cookie: `session=${session_cookie.value}` },
   });
   if (response.status === 401) return null;
+  if (response.status === 404 || response.status === 422) notFound();
   if (!response.ok) throw new Error(`The backend answered ${path} with HTTP ${response.status}`);
   return response.json();
 }

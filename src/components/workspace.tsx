@@ -6,10 +6,11 @@ import styles from "./workspace.module.css";
 
 type WorkspaceProps = {
   sessions: WhiteboardSession[];
+  current_id?: string;
   children: ReactNode;
 };
 
-export function Workspace({ sessions, children }: WorkspaceProps) {
+export function Workspace({ sessions, current_id, children }: WorkspaceProps) {
   return (
     <div className={styles.workspace}>
       <aside className={styles.sidebar}>
@@ -25,7 +26,14 @@ export function Workspace({ sessions, children }: WorkspaceProps) {
             <nav aria-label="Sessions">
               <ul className={styles.sessions}>
                 {sessions.map((session) => (
-                  <li key={session.id}>{session.question_title}</li>
+                  <li key={session.id}>
+                    <Link
+                      href={`/sessions/${session.id}`}
+                      aria-current={session.id === current_id ? "page" : undefined}
+                    >
+                      {session.question_title}
+                    </Link>
+                  </li>
                 ))}
               </ul>
             </nav>
