@@ -35,7 +35,8 @@ a {
   outline-offset: 3px;
 }
 
-button {
+button,
+.button {
   padding: 0.625rem 1rem;
   border: 0;
   border-radius: 0.5rem;
@@ -43,11 +44,13 @@ button {
   color: var(--background);
   font: inherit;
   font-weight: 600;
+  text-align: center;
   cursor: pointer;
   transition: background 150ms;
 }
 
-button:hover {
+button:hover,
+.button:hover {
   background: var(--green-hover);
 }
 

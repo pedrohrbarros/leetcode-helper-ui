@@ -37,25 +37,7 @@
 }
 
 .main {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.5rem;
   padding: 2rem 1.5rem;
-  text-align: center;
-}
-
-.main h1 {
-  font-size: 1.75rem;
-  letter-spacing: -0.02em;
-}
-
-.main p {
-  color: var(--text-muted);
-}
-
-.main button {
-  margin-top: 1rem;
 }
 
 @media (max-width: 48rem) {

@@ -42,8 +42,10 @@ The app runs at http://localhost:3000.
 | Path | What it shows |
 |---|---|
 | `/` | Signed out: the sign-in screen. Signed in: the sidebar with the user's sessions, or a "New session" button if there are none |
+| `/sessions/new` | Question search. Picking a result creates a session and returns to `/` |
 
-The "New session" button is disabled until the question search is built.
+Questions that need LeetCode Premium appear in the search but can't be picked, because their text isn't
+available.
 
 ## Signing in
 
@@ -81,10 +83,13 @@ src/
     icon.svg          Browser tab icon
     layout.tsx        Fonts, page title and base HTML
     page.tsx          Chooses between the sign-in screen and the workspace
+    sessions/new/     Question search
   components/
     logo.tsx          Logo
+    question-button.tsx   A search result that starts a session
     sign-in.tsx       Sign-in screen
-    workspace.tsx     Sidebar with the user's sessions
+    workspace.tsx     Sidebar with the user's sessions, around each page's content
+  actions.ts          Creates a session when a question is picked
   api.ts              Requests to the backend
   config.ts           Reads and checks the environment variables
 ```

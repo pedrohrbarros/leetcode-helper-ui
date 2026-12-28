@@ -9,15 +9,42 @@ export type WhiteboardSession = {
   updated_at: string;
 };
 
-// Returns null when the user isn't signed in.
-export async function getWhiteboardSessions(): Promise<WhiteboardSession[] | null> {
+export type Question = {
+  id: string;
+  title: string;
+  slug: string;
+  difficulty: string;
+  paid_only: boolean;
+  tags: string[];
+};
+
+// These functions return null when the user isn't signed in.
+
+export function getWhiteboardSessions() {
+  return request<WhiteboardSession[]>("/whiteboard-sessions");
+}
+
+export function searchQuestions(text: string) {
+  return request<Question[]>(`/questions/search?${new URLSearchParams({ text })}`);
+}
+
+export function createWhiteboardSession(question_slug: string) {
+  return request<WhiteboardSession>("/whiteboard-sessions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question_slug }),
+  });
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T | null> {
   const session_cookie = (await cookies()).get("session");
   if (!session_cookie) return null;
 
-  const response = await fetch(`${config.api_url}/whiteboard-sessions`, {
-    headers: { cookie: `session=${session_cookie.value}` },
+  const response = await fetch(`${config.api_url}${path}`, {
+    ...options,
+    headers: { ...options.headers, cookie: `session=${session_cookie.value}` },
   });
   if (response.status === 401) return null;
-  if (!response.ok) throw new Error(`Could not load the sessions: HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`The backend answered ${path} with HTTP ${response.status}`);
   return response.json();
 }

@@ -1,0 +1,21 @@
+.message {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  text-align: center;
+}
+
+.message h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.message p {
+  color: var(--text-muted);
+}
+
+.message a {
+  margin-top: 1rem;
+}
