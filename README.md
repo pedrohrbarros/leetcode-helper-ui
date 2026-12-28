@@ -42,7 +42,11 @@ The app runs at http://localhost:3000.
 | Path | What it shows |
 |---|---|
 | `/` | Signed out: the sign-in screen. Signed in: the sidebar with the user's sessions, or a "New session" button if there are none |
-| `/sessions/new` | Question search. Picking a result creates a session and returns to `/` |
+| `/sessions/new` | Question search with suggestions as you type. Picking one creates a session and returns to `/` |
+| `/api/questions?text=` | Not a page: returns the suggestions as JSON |
+
+The search works with the mouse or the keyboard: arrow keys to move, Enter to pick, Escape to clear. It
+waits for a 300 ms pause in typing before searching.
 
 Questions that need LeetCode Premium appear in the search but can't be picked, because their text isn't
 available.
@@ -78,6 +82,7 @@ original style.
 ```
 src/
   app/
+    api/questions/    Suggestions for the question search
     error.tsx         Message shown when the backend can't be reached
     globals.css       Theme colors and base styles
     icon.svg          Browser tab icon
@@ -86,7 +91,7 @@ src/
     sessions/new/     Question search
   components/
     logo.tsx          Logo
-    question-button.tsx   A search result that starts a session
+    question-search.tsx   Question search with suggestions
     sign-in.tsx       Sign-in screen
     workspace.tsx     Sidebar with the user's sessions, around each page's content
   actions.ts          Creates a session when a question is picked
