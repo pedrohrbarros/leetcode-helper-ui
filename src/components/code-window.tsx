@@ -15,6 +15,7 @@ const CodeEditor = dynamic(() => import("./code-editor"), {
 
 type CodeWindowProps = {
   languages: Language[];
+  languages_with_code: Language[];
   language: Language;
   onLanguageChange: (language: Language) => void;
   code: string;
@@ -25,6 +26,7 @@ type CodeWindowProps = {
 
 export function CodeWindow({
   languages,
+  languages_with_code,
   language,
   onLanguageChange,
   code,
@@ -35,6 +37,9 @@ export function CodeWindow({
   function handleLanguageChange(slug: string) {
     onLanguageChange(languages.find((language) => language.slug === slug) ?? language);
   }
+
+  // Without this, a part marked "Continue" could open an empty editor with no explanation.
+  const has_code_elsewhere = !code.trim() && languages_with_code.length > 0;
 
   return (
     <div className={styles.window}>
@@ -50,6 +55,11 @@ export function CodeWindow({
             </option>
           ))}
         </select>
+        {has_code_elsewhere && (
+          <p className={styles.hint}>
+            You have code for this part in {languages_with_code.map(({ name }) => name).join(", ")}.
+          </p>
+        )}
         {save_status && <SaveStatus status={save_status} onRetry={onSaveRetry} />}
       </div>
       <CodeEditor key={language.slug} language={language} code={code} onCodeChange={onCodeChange} />

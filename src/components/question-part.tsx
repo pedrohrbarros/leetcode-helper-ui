@@ -33,6 +33,8 @@ export function QuestionPart({
     code_saver.getState,
     code_saver.getState,
   );
+  const languages_with_code = languages.filter(({ slug }) => code_by_language[slug]?.trim());
+  const open_label = languages_with_code.length > 0 ? "Continue" : "Solve";
   const text_id = useId();
 
   // Saves right away when the user leaves the page or switches tabs.
@@ -62,12 +64,13 @@ export function QuestionPart({
         </div>
         {/* A click here also reaches the row, which opens or closes the window. */}
         <button className={styles.toggle} aria-expanded={is_open} aria-describedby={text_id}>
-          {is_open ? "Close" : "Solve"}
+          {is_open ? "Close" : open_label}
         </button>
       </div>
       {is_open && (
         <CodeWindow
           languages={languages}
+          languages_with_code={languages_with_code}
           language={language}
           onLanguageChange={onLanguageChange}
           code={code_by_language[language.slug] ?? ""}

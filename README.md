@@ -59,6 +59,9 @@ available.
 Each paragraph, list item, example and image of the question is a part. Headings such as "Example 1:" can't
 be opened. All code windows share the same language, and each part keeps separate code for each language.
 
+Parts that already have code show "Continue" instead of "Solve". If that code is in another language, the
+window says which one.
+
 ### Saving code
 
 `src/code-saver.ts` saves a part's code 1 second after the user stops typing, or right away when they switch
