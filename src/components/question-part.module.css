@@ -83,8 +83,9 @@
   line-height: 1.5rem;
 }
 
+/* "Continue" always shows, so the user can see where they left off. */
 @media (hover: hover) {
-  .part[data-open="false"] .row:not(:hover) .toggle:not(:focus-visible) {
+  .part[data-open="false"][data-has-code="false"] .row:not(:hover) .toggle:not(:focus-visible) {
     opacity: 0;
   }
 }

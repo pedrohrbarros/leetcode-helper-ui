@@ -34,7 +34,7 @@ export function QuestionPart({
     code_saver.getState,
   );
   const languages_with_code = languages.filter(({ slug }) => code_by_language[slug]?.trim());
-  const open_label = languages_with_code.length > 0 ? "Continue" : "Solve";
+  const has_code = languages_with_code.length > 0;
   const text_id = useId();
 
   // Saves right away when the user leaves the page or switches tabs.
@@ -56,7 +56,7 @@ export function QuestionPart({
   }
 
   return (
-    <section className={styles.part} data-open={is_open}>
+    <section className={styles.part} data-open={is_open} data-has-code={has_code}>
       <div className={styles.row} onClick={handleClick}>
         {part.marker && <span className={styles.marker}>{part.marker}</span>}
         <div id={text_id} className={styles.text}>
@@ -64,7 +64,7 @@ export function QuestionPart({
         </div>
         {/* A click here also reaches the row, which opens or closes the window. */}
         <button className={styles.toggle} aria-expanded={is_open} aria-describedby={text_id}>
-          {is_open ? "Close" : open_label}
+          {is_open ? "Close" : has_code ? "Continue" : "Solve"}
         </button>
       </div>
       {is_open && (
