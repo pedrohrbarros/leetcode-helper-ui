@@ -9,6 +9,18 @@
   padding: 3rem 2rem;
 }
 
+.github {
+  position: absolute;
+  top: 0.875rem;
+  right: 1rem;
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+.github:hover {
+  color: var(--text);
+}
+
 .name {
   display: flex;
   align-items: center;

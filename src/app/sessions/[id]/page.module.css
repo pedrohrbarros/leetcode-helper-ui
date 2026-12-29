@@ -1,8 +1,3 @@
-.question {
-  max-width: 52rem;
-  margin: 0 auto;
-}
-
 .header {
   margin-bottom: 1.5rem;
   padding: 0 0.875rem;
@@ -12,7 +7,7 @@
 .header h1 {
   margin-bottom: 0.25rem;
   color: var(--text);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
 

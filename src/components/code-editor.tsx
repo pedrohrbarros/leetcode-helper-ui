@@ -51,9 +51,20 @@ type CodeEditorProps = {
   language: Language;
   code: string;
   onCodeChange: (code: string) => void;
+  is_full_height: boolean;
 };
 
-export default function CodeEditor({ language, code, onCodeChange }: CodeEditorProps) {
+export default function CodeEditor({
+  language,
+  code,
+  onCodeChange,
+  is_full_height,
+}: CodeEditorProps) {
+  // A window that the user opened grows with the code and is ready to type in.
+  const size = is_full_height
+    ? { height: "100%", style: { height: "100%" } }
+    : { minHeight: "10rem", maxHeight: "30rem", autoFocus: true };
+
   const [language_support, setLanguageSupport] = useState<Extension>([]);
 
   useEffect(() => {
@@ -72,9 +83,7 @@ export default function CodeEditor({ language, code, onCodeChange }: CodeEditorP
       extensions={[theme, language_support]}
       theme="none"
       indentWithTab
-      minHeight="10rem"
-      maxHeight="30rem"
-      autoFocus
+      {...size}
     />
   );
 }

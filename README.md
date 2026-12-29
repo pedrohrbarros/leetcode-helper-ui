@@ -44,7 +44,7 @@ The app runs at http://localhost:3000.
 |---|---|
 | `/` | Signed out: the sign-in screen. Signed in: the sidebar with the user's sessions, or a "New session" button if there are none |
 | `/sessions/new` | Question search with suggestions as you type. Picking one creates a session and opens it |
-| `/sessions/:id` | The question, split into parts. Clicking a part opens a code window below it |
+| `/sessions/:id` | The question, split into parts, next to a panel for the full solution. Clicking a part opens a code window below it |
 | `/api/questions?text=` | Not a page: returns the suggestions as JSON |
 | `/api/sessions/:id/codes` | Not a page: saves the code of one part (`PUT`) |
 
@@ -57,6 +57,23 @@ available.
 The sidebar lists the last used sessions first and shows when each one was created, in the user's time zone.
 The trash button next to a session in the sidebar deletes it and its code, after asking for confirmation. This
 can't be undone.
+
+### Layout
+
+The button in the top left corner hides or shows the sidebar. It starts hidden when a question is open, to
+leave more space for it, and visible on the other pages. The icon in the top right corner opens this
+repository on GitHub.
+
+Drag the line between two columns to resize them, or double-click it to go back to the default width. With the
+keyboard, select the line with Tab and use the left and right arrow keys. The widths are kept in the browser's
+`localStorage`, so each device has its own. The columns' CSS sets their smallest and largest widths.
+
+On narrow screens the columns are stacked and can't be resized.
+
+### Writing the full solution
+
+The panel to the right of the question is for the complete answer. It works like the code window of a part and
+shares its language, but keeps its own code. It's saved as part 999, a position that no real part reaches.
 
 ### Solving a question in parts
 
@@ -163,21 +180,27 @@ src/
     code-editor.tsx   Code editor, its colors and the highlighting for each language
     code-runner.tsx   Run button and output
     code-window.tsx   Language picker, code editor and output
+    github-link.tsx   GitHub icon with a link to this repository
     delete-session.tsx    Delete button and its confirmation
     logo.tsx          Logo
     question-part.tsx     One part of the question and its code window
-    question-parts.tsx    All parts of the question, sharing one language
+    question-parts.tsx    All parts of the question
     question-search.tsx   Question search with suggestions
+    resize-handle.tsx     Line that resizes the column before it
     save-status.tsx   Whether the code is saved
     session-date.tsx  When a session was created
+    session-view.tsx  The question and the full solution, sharing one language
     sign-in.tsx       Sign-in screen
     sign-out.tsx      Sign-out button
-    workspace.tsx     Sidebar with the user's sessions, around each page's content
+    solution-panel.tsx    Code panel for the full solution
+    workspace.tsx     Top bar and sidebar with the user's sessions, around each page's content
   actions.ts          Creates and deletes sessions
   api.ts              Requests to the backend
   question-parts.tsx  Splits a question's HTML into parts
   code-runner.ts      Starts and stops code in an isolated sandbox
   code-saver.ts       Saves code when the user stops typing
+  column-widths.ts    Changes, saves and restores the width of the columns
   config.ts           Reads and checks the environment variables
+  use-code.ts         Connects a code window to its saved code
   use-local-date.ts   Formats dates in the user's time zone
 ```

@@ -1,7 +1,8 @@
 .content {
-  max-width: 44rem;
+  width: 100%;
+  max-width: 47rem;
   margin: 0 auto;
-  padding-top: clamp(0rem, 8vh, 5rem);
+  padding: clamp(2rem, 10vh, 7rem) 1.5rem 2rem;
 }
 
 .content h1 {

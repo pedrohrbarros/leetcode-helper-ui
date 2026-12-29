@@ -2,6 +2,18 @@
   border-top: 1px solid var(--border);
 }
 
+.window[data-full-height="true"] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-top: 0;
+}
+
+.window[data-full-height="true"] .editor {
+  flex: 1;
+  min-height: 0;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -20,6 +32,16 @@
   color: var(--text);
   font: inherit;
   font-size: 0.875rem;
+}
+
+.title {
+  margin-right: auto;
+  font-size: 0.875rem;
+}
+
+/* Keeps the language picker in place when the save status appears. */
+.title ~ select {
+  order: 1;
 }
 
 .hint {

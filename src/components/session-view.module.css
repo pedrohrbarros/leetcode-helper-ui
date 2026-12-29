@@ -1,0 +1,32 @@
+.view {
+  display: flex;
+  height: calc(100dvh - var(--header-height));
+}
+
+.question {
+  flex: none;
+  width: clamp(16rem, var(--question-width, 50%), 100% - 16rem);
+  padding: 1.5rem 0.75rem;
+  overflow-y: auto;
+  background: var(--surface-raised);
+}
+
+.question:only-child {
+  flex: 1;
+}
+
+/* Too narrow for two columns, so the solution goes below the question. */
+@container (max-width: 40rem) {
+  .view {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .question {
+    width: auto;
+  }
+
+  .view > [role="separator"] {
+    display: none;
+  }
+}

@@ -1,19 +1,60 @@
 .workspace {
-  display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
-  min-height: 100dvh;
+  --header-height: 3.25rem;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--header-height);
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.toggle,
+.toggle:hover {
+  display: flex;
+  padding: 0.25rem;
+  background: none;
+  color: var(--text-muted);
+}
+
+.github {
+  display: flex;
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+.toggle:hover,
+.github:hover {
+  color: var(--text);
+}
+
+.columns {
+  display: flex;
+  min-height: calc(100dvh - var(--header-height));
 }
 
 .sidebar {
   position: sticky;
-  top: 0;
+  top: var(--header-height);
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 1.25rem;
-  height: 100dvh;
+  width: clamp(12rem, var(--sidebar-width, 16rem), 40%);
+  height: calc(100dvh - var(--header-height));
   padding: 1.25rem 1rem;
-  border-right: 1px solid var(--border);
   background: var(--surface);
+}
+
+.sidebar[hidden] {
+  display: none;
 }
 
 .name {
@@ -74,19 +115,26 @@
 }
 
 .main {
-  padding: 2rem 1.5rem;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  container-type: inline-size; /* The question page adapts to this width, not to the window's. */
 }
 
 @media (max-width: 48rem) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+  .columns {
+    flex-direction: column;
+  }
+
+  .columns > [role="separator"] {
+    display: none;
   }
 
   .sidebar {
     position: static;
+    width: auto;
     height: auto;
-    border-right: 0;
     border-bottom: 1px solid var(--border);
   }
 

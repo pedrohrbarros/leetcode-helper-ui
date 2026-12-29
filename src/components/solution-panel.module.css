@@ -1,0 +1,12 @@
+.panel {
+  flex: 1;
+  min-width: 0;
+}
+
+@container (max-width: 40rem) {
+  .panel {
+    flex: none;
+    height: 80dvh;
+    border-top: 1px solid var(--border);
+  }
+}

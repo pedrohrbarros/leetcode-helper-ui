@@ -14,6 +14,8 @@ const CodeEditor = dynamic(() => import("./code-editor"), {
 });
 
 type CodeWindowProps = {
+  title?: string;
+  is_full_height?: boolean; // Fills the space around it instead of growing with the code
   languages: Language[];
   languages_with_code: Language[];
   language: Language;
@@ -25,6 +27,8 @@ type CodeWindowProps = {
 };
 
 export function CodeWindow({
+  title,
+  is_full_height = false,
   languages,
   languages_with_code,
   language,
@@ -42,8 +46,9 @@ export function CodeWindow({
   const has_code_elsewhere = !code.trim() && languages_with_code.length > 0;
 
   return (
-    <div className={styles.window}>
+    <div className={styles.window} data-full-height={is_full_height}>
       <div className={styles.toolbar}>
+        {title && <h2 className={styles.title}>{title}</h2>}
         <select
           aria-label="Language"
           value={language.slug}
@@ -57,12 +62,20 @@ export function CodeWindow({
         </select>
         {has_code_elsewhere && (
           <p className={styles.hint}>
-            You have code for this part in {languages_with_code.map(({ name }) => name).join(", ")}.
+            You have code here in {languages_with_code.map(({ name }) => name).join(", ")}.
           </p>
         )}
         {save_status && <SaveStatus status={save_status} onRetry={onSaveRetry} />}
       </div>
-      <CodeEditor key={language.slug} language={language} code={code} onCodeChange={onCodeChange} />
+      <div className={styles.editor}>
+        <CodeEditor
+          key={language.slug}
+          language={language}
+          code={code}
+          onCodeChange={onCodeChange}
+          is_full_height={is_full_height}
+        />
+      </div>
       <CodeRunner key={`${language.slug}-runner`} language={language} code={code} />
     </div>
   );

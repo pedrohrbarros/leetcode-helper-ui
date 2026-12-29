@@ -1,0 +1,25 @@
+.handle {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 1px;
+  background: var(--border);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+/* The line is thin, but the area to grab is wider. Most of it is on the right, away from scroll bars. */
+.handle::after {
+  content: "";
+  position: absolute;
+  inset: 0 -8px 0 -2px;
+}
+
+.handle:hover,
+.handle:active,
+.handle:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 0;
+  background: var(--green);
+}

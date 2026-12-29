@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getWhiteboardSession, getWhiteboardSessions } from "@/api";
-import { QuestionParts } from "@/components/question-parts";
+import { SessionView } from "@/components/session-view";
 import { Workspace } from "@/components/workspace";
 import { splitQuestion } from "@/question-parts";
 import styles from "./page.module.css";
@@ -26,7 +26,13 @@ async function Session({ params }: Pick<SessionPageProps, "params">) {
 
   return (
     <Workspace sessions={sessions} current_id={session.id}>
-      <article className={styles.question}>
+      <SessionView
+        key={session.id}
+        session_id={session.id}
+        parts={parts}
+        languages={question.languages}
+        codes={session.codes}
+      >
         <header className={styles.header}>
           <h1>
             {question.id}. {question.title}
@@ -37,20 +43,9 @@ async function Session({ params }: Pick<SessionPageProps, "params">) {
               Open on LeetCode
             </a>
           </p>
-          <p>
-            {parts.length > 0
-              ? "Click a part of the question to solve it in code."
-              : "The text of this question isn't available."}
-          </p>
+          {parts.length === 0 && <p>The text of this question isn&apos;t available.</p>}
         </header>
-        <QuestionParts
-          key={session.id}
-          session_id={session.id}
-          parts={parts}
-          languages={question.languages}
-          codes={session.codes}
-        />
-      </article>
+      </SessionView>
     </Workspace>
   );
 }

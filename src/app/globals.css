@@ -1,8 +1,10 @@
 :root {
   color-scheme: dark;
+  scrollbar-color: var(--border) transparent;
 
   --background: #060907;
   --surface: #0d1411;
+  --surface-raised: #131d18;
   --border: #1f2e26;
   --text: #e6f2ea;
   --text-muted: #8fa89a;

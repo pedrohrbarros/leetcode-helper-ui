@@ -1,9 +1,11 @@
+import { GitHubLink } from "./github-link";
 import { Logo } from "./logo";
 import styles from "./sign-in.module.css";
 
 export function SignIn() {
   return (
     <main className={styles.page}>
+      <GitHubLink className={styles.github} />
       <div className={styles.content}>
         <p className={styles.name}>
           <Logo className={styles.name_logo} />
