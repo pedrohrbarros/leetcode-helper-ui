@@ -62,6 +62,12 @@ export function createWhiteboardSession(question_slug: string) {
   });
 }
 
+export function deleteWhiteboardSession(id: string) {
+  return request<{ deleted: boolean }>(`/whiteboard-sessions/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+}
+
 export function savePartCode(session_id: string, part_code: PartCode) {
   return request<{ saved: true }>(`/whiteboard-sessions/${encodeURIComponent(session_id)}/codes`, {
     method: "PUT",

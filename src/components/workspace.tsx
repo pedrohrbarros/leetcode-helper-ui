@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { WhiteboardSession } from "@/api";
+import { DeleteSession } from "./delete-session";
 import { Logo } from "./logo";
+import { SignOut } from "./sign-out";
 import styles from "./workspace.module.css";
 
 type WorkspaceProps = {
@@ -23,7 +25,7 @@ export function Workspace({ sessions, current_id, children }: WorkspaceProps) {
             <Link className="button" href="/sessions/new">
               New session
             </Link>
-            <nav aria-label="Sessions">
+            <nav className={styles.navigation} aria-label="Sessions">
               <ul className={styles.sessions}>
                 {sessions.map((session) => (
                   <li key={session.id}>
@@ -33,12 +35,14 @@ export function Workspace({ sessions, current_id, children }: WorkspaceProps) {
                     >
                       {session.question_title}
                     </Link>
+                    <DeleteSession session={session} is_current={session.id === current_id} />
                   </li>
                 ))}
               </ul>
             </nav>
           </>
         )}
+        <SignOut />
       </aside>
       <main className={styles.main}>{children}</main>
     </div>

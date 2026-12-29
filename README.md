@@ -54,6 +54,9 @@ waits for a 300 ms pause in typing before searching.
 Questions that need LeetCode Premium appear in the search but can't be picked, because their text isn't
 available.
 
+The trash button next to a session in the sidebar deletes it and its code, after asking for confirmation. This
+can't be undone.
+
 ### Solving a question in parts
 
 Each paragraph, list item, example and image of the question is a part. Headings such as "Example 1:" can't
@@ -100,6 +103,10 @@ page.
 This app passes requests to `/auth/...` on to the backend (`rewrites` in `next.config.ts`), so the browser
 saves the HTTP-only `session` cookie on this app's address. The Next.js server then reads the cookie and
 forwards it to the backend, which decides whether it's valid.
+
+"Sign out" first saves any unsaved code, then calls the backend's `/auth/logout`, which removes the cookie. If
+some code can't be saved, it asks before signing out. It only signs out of this app, not of GitHub, so signing
+in again may not ask for a password.
 
 ## Deployment
 
@@ -154,14 +161,16 @@ src/
     code-editor.tsx   Code editor, its colors and the highlighting for each language
     code-runner.tsx   Run button and output
     code-window.tsx   Language picker, code editor and output
+    delete-session.tsx    Delete button and its confirmation
     logo.tsx          Logo
     question-part.tsx     One part of the question and its code window
     question-parts.tsx    All parts of the question, sharing one language
     question-search.tsx   Question search with suggestions
     save-status.tsx   Whether the code is saved
     sign-in.tsx       Sign-in screen
+    sign-out.tsx      Sign-out button
     workspace.tsx     Sidebar with the user's sessions, around each page's content
-  actions.ts          Creates a session when a question is picked
+  actions.ts          Creates and deletes sessions
   api.ts              Requests to the backend
   question-parts.tsx  Splits a question's HTML into parts
   code-runner.ts      Starts and stops code in an isolated sandbox

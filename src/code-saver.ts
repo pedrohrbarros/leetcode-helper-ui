@@ -21,7 +21,8 @@ export class CodeSaver {
   private readonly listeners = new Set<() => void>();
   private readonly unsaved_codes = new Map<string, string>(); // By language
   private timer: ReturnType<typeof setTimeout> | null = null;
-  private is_saving = false;
+  private current_save: Promise<void> | null = null;
+  private is_discarded = false;
 
   constructor(session_id: string, part_index: number, saved_codes: PartCode[]) {
     this.session_id = session_id;
@@ -51,17 +52,35 @@ export class CodeSaver {
     this.timer = setTimeout(() => this.saveNow(), typing_pause_ms);
   }
 
-  async saveNow() {
+  saveNow() {
     this.clearTimer();
-    if (this.is_saving) return; // The loop below also saves what was added meanwhile.
+    // A save in progress also picks up what was added meanwhile.
+    this.current_save ??= this.saveUnsavedCodes().finally(() => {
+      this.current_save = null;
+    });
+    return this.current_save;
+  }
 
-    this.is_saving = true;
+  hasUnsavedCode() {
+    return Object.values(this.state.status_by_language).some((status) => status !== "saved");
+  }
+
+  // Forgets the unsaved code, so the browser no longer asks before closing the tab.
+  discard() {
+    this.is_discarded = true;
+    this.clearTimer();
+    this.unsaved_codes.clear();
+    window.removeEventListener("beforeunload", this.askBeforeClosing);
+  }
+
+  private async saveUnsavedCodes() {
     while (this.unsaved_codes.size > 0 && !this.timer) {
       const [language, code] = this.unsaved_codes.entries().next().value!;
       this.unsaved_codes.delete(language);
       this.setStatus(language, "saving");
 
       const result = await sendCode(this.session_id, { part_index: this.part_index, language, code });
+      if (this.is_discarded) return;
       const has_newer_code = this.unsaved_codes.has(language);
       if (!has_newer_code) this.setStatus(language, result);
 
@@ -70,10 +89,9 @@ export class CodeSaver {
         for (const unsaved_language of this.unsaved_codes.keys()) {
           this.setStatus(unsaved_language, result);
         }
-        break;
+        return;
       }
     }
-    this.is_saving = false;
   }
 
   private setStatus(language: string, status: SaveStatus) {
@@ -81,9 +99,8 @@ export class CodeSaver {
     this.state = { ...this.state, status_by_language };
     this.listeners.forEach((listener) => listener());
 
-    const is_saved = Object.values(status_by_language).every((status) => status === "saved");
-    if (is_saved) window.removeEventListener("beforeunload", this.askBeforeClosing);
-    else window.addEventListener("beforeunload", this.askBeforeClosing);
+    if (this.hasUnsavedCode()) window.addEventListener("beforeunload", this.askBeforeClosing);
+    else window.removeEventListener("beforeunload", this.askBeforeClosing);
   }
 
   private askBeforeClosing = (event: BeforeUnloadEvent) => event.preventDefault();
@@ -106,6 +123,22 @@ export function getCodeSaver(session_id: string, part_index: number, saved_codes
   const code_saver = code_savers.get(key) ?? new CodeSaver(session_id, part_index, saved_codes);
   code_savers.set(key, code_saver);
   return code_saver;
+}
+
+// Returns false when some code couldn't be saved.
+export async function saveAllCode() {
+  const all_savers = [...code_savers.values()];
+  await Promise.all(all_savers.map((code_saver) => code_saver.saveNow()));
+  return !all_savers.some((code_saver) => code_saver.hasUnsavedCode());
+}
+
+// Forgets the code of one session, or of all of them.
+export function discardCode(session_id?: string) {
+  for (const [key, code_saver] of code_savers) {
+    if (session_id && !key.startsWith(`${session_id}/`)) continue;
+    code_saver.discard();
+    code_savers.delete(key);
+  }
 }
 
 async function sendCode(session_id: string, part_code: PartCode): Promise<SaveResult> {

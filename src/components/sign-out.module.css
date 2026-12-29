@@ -1,0 +1,21 @@
+.sign_out {
+  margin-top: auto;
+}
+
+.sign_out p {
+  margin-bottom: 0.5rem;
+  color: var(--red);
+  font-size: 0.875rem;
+}
+
+.sign_out button {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.sign_out button:hover:enabled {
+  background: var(--border);
+  color: var(--text);
+}
