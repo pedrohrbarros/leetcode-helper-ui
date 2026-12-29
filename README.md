@@ -54,6 +54,7 @@ waits for a 300 ms pause in typing before searching.
 Questions that need LeetCode Premium appear in the search but can't be picked, because their text isn't
 available.
 
+The sidebar lists the last used sessions first and shows when each one was created, in the user's time zone.
 The trash button next to a session in the sidebar deletes it and its code, after asking for confirmation. This
 can't be undone.
 
@@ -168,6 +169,7 @@ src/
     question-parts.tsx    All parts of the question, sharing one language
     question-search.tsx   Question search with suggestions
     save-status.tsx   Whether the code is saved
+    session-date.tsx  When a session was created
     sign-in.tsx       Sign-in screen
     sign-out.tsx      Sign-out button
     workspace.tsx     Sidebar with the user's sessions, around each page's content
@@ -177,4 +179,5 @@ src/
   code-runner.ts      Starts and stops code in an isolated sandbox
   code-saver.ts       Saves code when the user stops typing
   config.ts           Reads and checks the environment variables
+  use-local-date.ts   Formats dates in the user's time zone
 ```

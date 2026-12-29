@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { WhiteboardSession } from "@/api";
 import { DeleteSession } from "./delete-session";
 import { Logo } from "./logo";
+import { SessionDate } from "./session-date";
 import { SignOut } from "./sign-out";
 import styles from "./workspace.module.css";
 
@@ -33,7 +34,8 @@ export function Workspace({ sessions, current_id, children }: WorkspaceProps) {
                       href={`/sessions/${session.id}`}
                       aria-current={session.id === current_id ? "page" : undefined}
                     >
-                      {session.question_title}
+                      <span className={styles.title}>{session.question_title}</span>
+                      <SessionDate className={styles.date} date={session.created_at} />
                     </Link>
                     <DeleteSession session={session} is_current={session.id === current_id} />
                   </li>

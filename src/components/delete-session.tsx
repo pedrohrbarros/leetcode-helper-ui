@@ -5,6 +5,7 @@ import { useId, useRef, useState, useTransition } from "react";
 import { deleteSession } from "@/actions";
 import type { WhiteboardSession } from "@/api";
 import { discardCode } from "@/code-saver";
+import { useLocalDate } from "@/use-local-date";
 import styles from "./delete-session.module.css";
 
 type DeleteSessionProps = {
@@ -17,6 +18,7 @@ export function DeleteSession({ session, is_current }: DeleteSessionProps) {
   const [has_failed, setHasFailed] = useState(false);
   const dialog_ref = useRef<HTMLDialogElement>(null);
   const title_id = useId();
+  const created_at = useLocalDate(session.created_at);
   const router = useRouter();
 
   function handleOpen() {
@@ -45,7 +47,7 @@ export function DeleteSession({ session, is_current }: DeleteSessionProps) {
       <button
         className={styles.open}
         onClick={handleOpen}
-        aria-label={`Delete ${session.question_title}`}
+        aria-label={`Delete ${session.question_title}, created ${created_at}`}
         title="Delete session"
       >
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
@@ -54,7 +56,10 @@ export function DeleteSession({ session, is_current }: DeleteSessionProps) {
       </button>
       <dialog ref={dialog_ref} className={styles.dialog} aria-labelledby={title_id}>
         <h2 id={title_id}>Delete “{session.question_title}”?</h2>
-        <p>The code you wrote in this session will be deleted too. This can&apos;t be undone.</p>
+        <p>
+          This session was created on {created_at}. The code you wrote in it will be deleted too. This
+          can&apos;t be undone.
+        </p>
         {has_failed && (
           <p className={styles.error} role="alert">
             Couldn&apos;t delete the session. Try again.
