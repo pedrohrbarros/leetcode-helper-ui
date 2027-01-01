@@ -75,6 +75,24 @@ On narrow screens the columns are stacked and can't be resized.
 The panel to the right of the question is for the complete answer. It works like the code window of a part and
 shares its language, but keeps its own code. It's saved as part 999, a position that no real part reaches.
 
+The panel starts with LeetCode's starting code for the chosen language, which is only saved after the user
+changes it.
+
+### Testing the solution
+
+"Test" runs the full solution on the question's examples, in JavaScript or Python3, and shows each answer next
+to the expected one. It uses the same sandbox as "Run", and all examples together have 10 seconds.
+
+- The backend sends the inputs and a `signature` that describes the function or class to call.
+  `public/code-worker.js` turns the inputs into values, including linked lists and trees, and calls it.
+- LeetCode only writes the expected answers in the question's text, so `src/examples.ts` reads them from there.
+  When that fails, the answer is shown without a verdict.
+- The same values in another order get their own message, because only the question's text says if any order is
+  accepted. When a question accepts several different answers, a correct one can still show as different.
+- Passing the examples doesn't mean LeetCode accepts the solution, because its other tests aren't public.
+- Some questions can't be tested, such as Linked List Cycle, because LeetCode prepares their input with code
+  that it doesn't share. The panel says so, and "Run" still works.
+
 ### Solving a question in parts
 
 Each paragraph, list item, example and image of the question is a part. Headings such as "Example 1:" can't
@@ -178,8 +196,9 @@ src/
     sessions/new/     Question search
   components/
     code-editor.tsx   Code editor, its colors and the highlighting for each language
-    code-runner.tsx   Run button and output
+    code-runner.tsx   Test and Run buttons and their output
     code-window.tsx   Language picker, code editor and output
+    example-result.tsx    Result of one example
     github-link.tsx   GitHub icon with a link to this repository
     delete-session.tsx    Delete button and its confirmation
     logo.tsx          Logo
@@ -200,7 +219,9 @@ src/
   code-runner.ts      Starts and stops code in an isolated sandbox
   code-saver.ts       Saves code when the user stops typing
   column-widths.ts    Changes, saves and restores the width of the columns
+  compare-answers.ts  Compares an answer with the expected one
   config.ts           Reads and checks the environment variables
+  examples.ts         Reads the expected answers from the question's text
   use-code.ts         Connects a code window to its saved code
   use-local-date.ts   Formats dates in the user's time zone
 ```

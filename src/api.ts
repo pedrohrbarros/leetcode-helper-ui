@@ -22,7 +22,30 @@ export type Question = {
 export type Language = {
   name: string;
   slug: string;
+  starting_code: string;
 };
+
+type Param = {
+  name: string;
+  type: string; // Such as "integer[]" or "ListNode"
+};
+
+// Describes what the user must write, so the examples can be run against it.
+export type Signature =
+  | {
+      kind: "function";
+      name: string;
+      params: Param[];
+      return_type: string;
+      output_param: number | null; // The answer is this parameter, changed by the function
+      returns_output_size: boolean; // Only the first items of that parameter are the answer
+    }
+  | {
+      kind: "class";
+      name: string;
+      constructor_params: Param[];
+      methods: { name: string; params: Param[]; return_type: string }[];
+    };
 
 export type PartCode = {
   part_index: number;
@@ -36,6 +59,8 @@ export type SessionWithQuestion = WhiteboardSession & {
     description_html: string | null;
     hints: string[];
     languages: Language[];
+    example_inputs: string[];
+    signature: Signature | null; // null when the examples can't be run
   };
   codes: PartCode[]; // Latest first
 };

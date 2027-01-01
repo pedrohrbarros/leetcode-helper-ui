@@ -4,6 +4,7 @@ import { type ReactNode, useState } from "react";
 import type { Language, PartCode } from "@/api";
 import { runnable_languages } from "@/code-runner";
 import type { QuestionPart } from "@/question-parts";
+import type { Test } from "./code-runner";
 import { QuestionParts } from "./question-parts";
 import { ResizeHandle } from "./resize-handle";
 import styles from "./session-view.module.css";
@@ -14,11 +15,19 @@ type SessionViewProps = {
   parts: QuestionPart[];
   languages: Language[];
   codes: PartCode[];
+  test: Test | null;
   children: ReactNode; // The question's title
 };
 
 // The question on the left and the full solution on the right.
-export function SessionView({ session_id, parts, languages, codes, children }: SessionViewProps) {
+export function SessionView({
+  session_id,
+  parts,
+  languages,
+  codes,
+  test,
+  children,
+}: SessionViewProps) {
   // Every code window uses the same language, starting with the one used last.
   const [language, setLanguage] = useState<Language | undefined>(
     () =>
@@ -44,7 +53,7 @@ export function SessionView({ session_id, parts, languages, codes, children }: S
       {code_props && (
         <>
           <ResizeHandle name="--question-width" label="Resize the question" />
-          <SolutionPanel {...code_props} />
+          <SolutionPanel {...code_props} test={test} />
         </>
       )}
     </div>

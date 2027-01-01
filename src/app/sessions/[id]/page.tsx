@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getWhiteboardSession, getWhiteboardSessions } from "@/api";
 import { SessionView } from "@/components/session-view";
 import { Workspace } from "@/components/workspace";
+import { getExamples } from "@/examples";
 import { splitQuestion } from "@/question-parts";
 import styles from "./page.module.css";
 
@@ -22,7 +23,13 @@ async function Session({ params }: Pick<SessionPageProps, "params">) {
   if (!sessions || !session) redirect("/");
 
   const { question } = session;
-  const parts = splitQuestion(question.description_html ?? "");
+  const html = question.description_html ?? "";
+  const parts = splitQuestion(html);
+  const { signature } = question;
+  const test = signature && {
+    signature,
+    examples: getExamples(html, question.example_inputs, signature),
+  };
 
   return (
     <Workspace sessions={sessions} current_id={session.id}>
@@ -32,6 +39,7 @@ async function Session({ params }: Pick<SessionPageProps, "params">) {
         parts={parts}
         languages={question.languages}
         codes={session.codes}
+        test={test}
       >
         <header className={styles.header}>
           <h1>

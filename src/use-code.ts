@@ -8,10 +8,18 @@ type UseCodeOptions = {
   codes: PartCode[];
   languages: Language[];
   language: Language;
+  empty_code?: string; // Shown until the user writes something
 };
 
 // Loads and saves the code of one code window. Returns the props that CodeWindow needs.
-export function useCode({ session_id, part_index, codes, languages, language }: UseCodeOptions) {
+export function useCode({
+  session_id,
+  part_index,
+  codes,
+  languages,
+  language,
+  empty_code = "",
+}: UseCodeOptions) {
   const [code_saver] = useState(() =>
     getCodeSaver(
       session_id,
@@ -39,7 +47,7 @@ export function useCode({ session_id, part_index, codes, languages, language }: 
 
   return {
     languages_with_code: languages.filter(({ slug }) => code_by_language[slug]?.trim()),
-    code: code_by_language[language.slug] ?? "",
+    code: code_by_language[language.slug] ?? empty_code,
     onCodeChange: (code: string) => code_saver.saveLater(language.slug, code),
     save_status: status_by_language[language.slug],
     onSaveRetry: () => {

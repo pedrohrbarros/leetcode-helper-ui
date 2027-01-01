@@ -1,0 +1,51 @@
+.example {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.example h3 {
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.verdict {
+  margin-left: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.example[data-verdict="passed"] .verdict {
+  color: var(--green);
+}
+
+.example[data-verdict="different"] .verdict,
+.example[data-verdict="error"] .verdict,
+.example .error {
+  color: var(--red);
+}
+
+.example dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.example dd,
+.example .error {
+  max-height: 10rem;
+  overflow: auto;
+  font-family: var(--font-mono), monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.example dd {
+  color: var(--text);
+}
+
+.example .error {
+  margin-top: 0.5rem;
+}

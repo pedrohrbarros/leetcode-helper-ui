@@ -1,3 +1,5 @@
+import type { Signature } from "./api";
+
 export const runnable_languages = ["javascript", "python3"];
 
 const time_limit_ms = 10_000;
@@ -6,15 +8,23 @@ const failure_message = "The code couldn't be run. Reload the page and try again
 type WorkerMessage =
   | { type: "started" }
   | { type: "output"; text: string }
+  | { type: "example"; answer: string | null; error: string | null }
   | { type: "failed" }
   | { type: "finished"; value: string | null; error: string | null };
 
 export type RunResult = Omit<Extract<WorkerMessage, { type: "finished" }>, "type">;
 
+export type ExampleResult = Omit<Extract<WorkerMessage, { type: "example" }>, "type">;
+
+// With a test, the code is called once for each input.
+type Test = { signature: Signature; inputs: string[] };
+
 type RunOptions = {
   signal: AbortSignal; // stops the code
   onStart: () => void;
   onOutput: (text: string) => void;
+  test?: Test;
+  onExampleEnd?: (result: ExampleResult) => void;
 };
 
 // Only one piece of code runs at a time.
@@ -25,7 +35,7 @@ let python_sandbox: HTMLIFrameElement | null = null;
 export async function runCode(
   language_slug: string,
   code: string,
-  { signal, onStart, onOutput }: RunOptions,
+  { signal, onStart, onOutput, test, onExampleEnd }: RunOptions,
 ): Promise<RunResult> {
   stopCurrentRun();
 
@@ -47,6 +57,7 @@ export async function runCode(
         ({ source, data }: MessageEvent<WorkerMessage>) => {
           if (source !== sandbox.contentWindow) return;
           if (data.type === "output") onOutput(data.text);
+          if (data.type === "example") onExampleEnd?.({ answer: data.answer, error: data.error });
           if (data.type === "failed") reject(new Error(failure_message));
           if (data.type === "finished") resolve({ value: data.value, error: data.error });
           if (data.type === "started") {
@@ -60,7 +71,7 @@ export async function runCode(
         { signal: listeners.signal },
       );
 
-      sendCode(sandbox, { language: language_slug, code }).catch(reject);
+      sendCode(sandbox, { language: language_slug, code, test }).catch(reject);
     });
 
     if (is_python) python_sandbox = sandbox;
@@ -97,7 +108,10 @@ function createSandbox() {
   return sandbox;
 }
 
-async function sendCode(sandbox: HTMLIFrameElement, input: { language: string; code: string }) {
+async function sendCode(
+  sandbox: HTMLIFrameElement,
+  input: { language: string; code: string; test?: Test },
+) {
   let worker_code = "";
   if (!sandbox.isConnected) {
     const response = await fetch("/code-worker.js");

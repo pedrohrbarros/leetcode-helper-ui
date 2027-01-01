@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import type { Language } from "@/api";
 import type { SaveStatus as Status } from "@/code-saver";
-import { CodeRunner } from "./code-runner";
+import { CodeRunner, type Test } from "./code-runner";
 import styles from "./code-window.module.css";
 import { SaveStatus } from "./save-status";
 
@@ -24,6 +24,7 @@ type CodeWindowProps = {
   onCodeChange: (code: string) => void;
   save_status?: Status; // Missing until the code changes
   onSaveRetry: () => void;
+  test?: Test | null;
 };
 
 export function CodeWindow({
@@ -37,13 +38,15 @@ export function CodeWindow({
   onCodeChange,
   save_status,
   onSaveRetry,
+  test,
 }: CodeWindowProps) {
   function handleLanguageChange(slug: string) {
     onLanguageChange(languages.find((language) => language.slug === slug) ?? language);
   }
 
   // Without this, a part marked "Continue" could open an empty editor with no explanation.
-  const has_code_elsewhere = !code.trim() && languages_with_code.length > 0;
+  const has_code_elsewhere =
+    languages_with_code.length > 0 && !languages_with_code.some(({ slug }) => slug === language.slug);
 
   return (
     <div className={styles.window} data-full-height={is_full_height}>
@@ -76,7 +79,7 @@ export function CodeWindow({
           is_full_height={is_full_height}
         />
       </div>
-      <CodeRunner key={`${language.slug}-runner`} language={language} code={code} />
+      <CodeRunner key={`${language.slug}-runner`} language={language} code={code} test={test} />
     </div>
   );
 }
